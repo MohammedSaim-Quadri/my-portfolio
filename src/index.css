@@ -1,0 +1,119 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@300;400&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --noir: #0a0a0a;
+  --chalk: #f5f5f0;
+  --mid: #888880;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--chalk);
+  color: var(--noir);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--chalk); }
+::-webkit-scrollbar-thumb { background: var(--noir); border-radius: 2px; }
+
+/* Selection */
+::selection { background: var(--noir); color: var(--chalk); }
+
+.section-divider {
+  border-top: 1px solid rgba(10,10,10,0.12);
+}
+
+/* Badge */
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid rgba(10,10,10,0.2);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.04em;
+  background: transparent;
+  color: var(--noir);
+  transition: all 0.2s ease;
+}
+.tech-badge:hover {
+  background: var(--noir);
+  color: var(--chalk);
+}
+
+/* Project card */
+.project-card {
+  border: 1px solid rgba(10,10,10,0.1);
+  background: white;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s ease;
+}
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(10,10,10,0.12);
+}
+
+/* Cursor */
+.cursor-custom {
+  width: 12px;
+  height: 12px;
+  background: var(--noir);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: transform 0.15s ease;
+}
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+* {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* Smooth section snapping feel */
+section {
+  scroll-margin-top: 120px;
+}
+
+.hover-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+/* Contact form focus polish */
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #0a0a0a; /* noir */
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
+}
+input,
+textarea {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
